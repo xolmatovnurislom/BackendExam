@@ -1,0 +1,16 @@
+const express = require("express")
+const app = express()
+const connectDB = require("./config/db")
+require("dotenv").config()
+const PORT = process.env.PORT
+const userRouter = require("./routes/userRouter")
+const courierRouter = require("./routes/courierRouter")
+const orderRouter = require("./routes/orderRouter")
+
+app.use(express.json())
+connectDB()
+app.use("/api", userRouter)
+app.use("/api", courierRouter)
+app.use("/api", orderRouter)
+app.use((req, res) => res.status(404).send("404 not found"))
+app.listen(PORT, () => console.log("Server working on express PORT: " + PORT))
