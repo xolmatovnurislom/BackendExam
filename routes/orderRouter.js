@@ -7,7 +7,6 @@ const { roleMiddleware } = require("../middlewares/roleMiddleware")
 
 router.get(
     "/orders",
-    authMiddleware,
     orderController.getOrders
 )
 
