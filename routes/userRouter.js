@@ -6,14 +6,11 @@ const { roleMiddleware } = require("../middlewares/roleMiddleware")
 
 router.get(
     "/users",
-    authMiddleware,
-    roleMiddleware("admin", "manager"),
     userController.getUsers
 )
 
 router.get(
     "/users/profile",
-    authMiddleware,
     userController.getProfile
 )
 

@@ -13,35 +13,26 @@ router.get(
 
 router.get(
     "/orders/stats",
-    authMiddleware,
-    roleMiddleware("admin", "manager"),
     orderController.getStats
 )
 
 router.get(
     "/orders/:id",
-    authMiddleware,
     orderController.getOrderById
 )
 
 router.post(
     "/orders",
-    authMiddleware,
-    roleMiddleware("admin", "manager"),
     orderController.createOrder
 )
 
 router.put(
     "/orders/:id",
-    authMiddleware,
-    roleMiddleware("admin", "manager"),
     orderController.updateOrder
 )
 
 router.delete(
     "/orders/:id",
-    authMiddleware,
-    roleMiddleware("admin"),
     orderController.deleteOrder
 )
 
