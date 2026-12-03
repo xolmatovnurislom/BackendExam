@@ -9,7 +9,7 @@ const courierRouter = require("./routes/courierRouter")
 const orderRouter = require("./routes/orderRouter")
 
 app.use(express.json())
-app.use(cors({origin: ["http://localhost:5173"]}))
+app.use(cors({origin: ["https://delevery-dashboard.netlify.app"]}))
 connectDB()
 app.use("/api", userRouter)
 app.use("/api", courierRouter)

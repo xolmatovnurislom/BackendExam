@@ -15,14 +15,14 @@ router.get(
     orderController.getStats
 )
 
-router.get(
-    "/orders/:id",
-    orderController.getOrderById
-)
-
 router.post(
     "/orders",
     orderController.createOrder
+)
+
+router.get(
+    "/orders/:id",
+    orderController.getOrderById
 )
 
 router.put(
